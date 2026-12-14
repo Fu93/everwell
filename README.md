@@ -19,8 +19,8 @@ Inside [`app.html`](app.html), the prototype models four interconnected stakehol
 3. **Clinician Workstation:** Longitudinal 30-day circadian envelope trajectory and referral inbox designed to support clearer clinical conversations without overwhelming raw telemetry.
 4. **Care Coordinator View:** Operational visibility across monitored seniors, linking conceptually to the B2B visit-prioritisation workflow in [`everwell-dashboard`](https://github.com/Fu93/everwell-dashboard).
 
-## Sociotechnical & Governance Considerations
+## Privacy, Consent & Current Limits
 
-- **Privacy & Consent by Design:** Health telemetry creates power asymmetries between older adults, family members, and care providers; the prototype treats granular consent controls (`My Care Circle & Consents`) as a first-class workflow rather than an afterthought.
-- **Non-Diagnostic Boundary:** Framed explicitly as a trend-awareness and care-coordination aid aligned with **UN SDG 3**, avoiding unvalidated diagnostic or clinical-efficacy claims.
-- **Known Limitations:** All biometric trajectories and clinical referrals are client-side simulated data. Real-world deployment would require GDPR Article 9 special-category health data governance, device interoperability validation, and workflow integration to avoid clinician alert fatigue.
+- **Consent first:** Sharing wearable health data between older adults, family members, and clinicians is sensitive, so granular sharing toggles (`My Care Circle & Consents`) are built directly into the main flow.
+- **Not a medical device:** Framed purely as a wellbeing trend and care-coordination tool (aligned with **UN SDG 3**), without making diagnostic claims.
+- **Current limits:** All trends and referrals in the prototype use simulated client-side data. Any real deployment would need GDPR health-data compliance, real wearable API validation, and careful tuning so clinicians aren't overwhelmed by alerts.
