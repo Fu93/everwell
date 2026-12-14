@@ -1,13 +1,13 @@
-# Everwell: Proactive Elderly Wellbeing & Care-Coordination Prototype
+# Everwell: Proactive Elderly Wellbeing & Care Coordination Prototype
 
 > Student digital health & service innovation prototype (**MGT4114**). Uses **simulated data only**, and is not a diagnostic or medical device.
 
-Everwell explores how existing consumer wearables and continuous glucose monitors (CGMs) can support proactive home care for adults aged 55+, shifting attention from isolated single-point readings toward longitudinal personal baselines and coordinated care circles.
+Everwell explores how existing consumer wearables and continuous glucose monitors (CGMs) can support proactive home care for adults aged 55+, shifting attention from isolated isolated readings toward longitudinal personal baselines and coordinated care circles.
 
 ## Live Prototypes
 
 - **Product Overview & Concept Site:** https://fu93.github.io/everwell/
-- **Multi-Persona Interactive App (`app.html`):** https://fu93.github.io/everwell/app.html
+- **Multi-Role Interactive App (`app.html`):** https://fu93.github.io/everwell/app.html
 - **Companion B2B Coordinator Triage Dashboard:** [everwell-dashboard](https://github.com/Fu93/everwell-dashboard) ([Live Demo](https://fu93.github.io/everwell-dashboard/))
 
 ## What the Interactive Prototype Covers
@@ -22,5 +22,5 @@ Inside [`app.html`](app.html), the prototype models four interconnected stakehol
 ## Privacy, Consent & Current Limits
 
 - **Consent first:** Sharing wearable health data between older adults, family members, and clinicians is sensitive, so granular sharing toggles (`My Care Circle & Consents`) are built directly into the main flow.
-- **Not a medical device:** Framed purely as a wellbeing trend and care-coordination tool (aligned with **UN SDG 3**), without making diagnostic claims.
-- **Current limits:** All trends and referrals in the prototype use simulated client-side data. Any real deployment would need GDPR health-data compliance, real wearable API validation, and careful tuning so clinicians aren't overwhelmed by alerts.
+- **Not a medical device:** Framed purely as a wellbeing trend and care coordination tool (aligned with **UN SDG 3**), without making diagnostic claims.
+- **Current limits:** All trends and referrals in the prototype use simulated browser-based data. Any real deployment would need GDPR health-data compliance, real wearable API validation, and careful tuning so clinicians aren't overwhelmed by alerts.
