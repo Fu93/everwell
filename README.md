@@ -1,8 +1,8 @@
 # Everwell: Proactive Elderly Wellbeing & Care Coordination Prototype
 
-> Student digital health & service innovation prototype (**MGT4114**). Uses **simulated data only**, and is not a diagnostic or medical device.
+> Student digital health & service innovation prototype (**MGT4114 Group 3** — care venture plan developed into interactive web prototypes by Hao En Fu). Uses **simulated data only**, and is not a diagnostic or medical device.
 
-Everwell explores how existing consumer wearables and continuous glucose monitors (CGMs) can support proactive home care for adults aged 55+, shifting attention from isolated isolated readings toward longitudinal personal baselines and coordinated care circles.
+Everwell explores how existing consumer wearables and continuous glucose monitors (CGMs) can support proactive home care for adults aged 55+, shifting attention from isolated readings toward longitudinal personal baselines and coordinated care circles.
 
 ## Live Prototypes
 
