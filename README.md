@@ -1,35 +1,37 @@
-# Everwell | Who can see a wellbeing update?
+# Everwell | Sharing wearable data with a care team
 
-A four-role prototype for exploring how an older adult can share wearable trends with a family member, a clinician and a care coordinator. **All people, readings and referrals are simulated. This prototype cannot diagnose a condition or deliver care.**
+Giuseppe decides when to share his wearable readings with his daughter, doctor and care coordinator. Switch between the four roles to see how a single decision changes what each person can view.
 
-[Open the interactive prototype](https://fu93.github.io/everwell/app.html) · [Concept site and video](https://fu93.github.io/everwell/) · [Coordinator dashboard](https://fu93.github.io/everwell-dashboard/)
+[Try the care app](https://fu93.github.io/everwell/app.html) · [Watch the 28-second film](assets/Everwell-ad-28s.mp4) · [Project site](https://fu93.github.io/everwell/) · [Explore the coordinator dashboard](https://fu93.github.io/everwell-dashboard/)
 
 ![Giuseppe pauses sharing for all contacts. Elena’s summary disappears and returns when he resumes sharing.](docs/sharing.gif)
 
-*The two views were captured in sequence in one browser session. The walkthrough below covers the clinician and coordinator too.*
+*Giuseppe’s settings and Elena’s view, captured in the same browser session.*
 
-## Try a consent decision
+## Try pausing and resuming sharing
 
 1. As **Senior**, open **Sharing → Manage → Pause all sharing**.
-2. Switch to **Caregiver**. The summary, trends, contacts and glucose indicator are unavailable.
-3. In **Clinician**, try the consultation, FHIR export and patient list. In **Coordinator**, search for Giuseppe Rossi. His case is absent, while the other 12 clients remain available.
-4. Return to **Senior → Sharing → Manage** and resume sharing. The other roles can see his case again.
+2. Switch to **Caregiver**. Elena sees a pause notice in place of her father’s summary, trends and care contacts.
+3. Select **Clinician** to see the pause notice on the consultation and FHIR export tabs. Switch to **Coordinator** and search for Giuseppe Rossi. His record stays hidden while the other 12 clients remain visible.
+4. Return to **Senior → Sharing → Manage** and resume sharing. Giuseppe’s case reappears across the care team’s views.
 
-The setting lasts for this page session. A refresh resets the demonstration. The [separate triage dashboard](https://github.com/Fu93/everwell-dashboard) explores visit scheduling with its own fictional roster. The two pages do not exchange records.
+The sharing setting controls what appears in this browser session. Refresh to reset it. The [companion dashboard](https://github.com/Fu93/everwell-dashboard) has its own sample caseload for planning visits.
 
-## Contribution and evidence
+## Design and implementation
 
-The University of Glasgow **MGT4114 Group 3** developed the care venture concept. Hao En Fu built the interactive prototypes and triage interface with AI coding assistance. The [design notes](docs/ENGINEERING_DECISIONS.md) explain how the group concept translates into testable interactions and include a usability exercise.
+Our **MGT4114 Group 3** team at the University of Glasgow developed the care service concept. I built both interactive prototypes with AI coding tools, including the role controls and visit planning interface.
 
-| Question | Implementation |
+| Design decision | Implementation |
 |---|---|
-| Which data belongs to which client? | [Fictional roster and scenarios](care-data.js) |
-| How does the prototype calculate a personal range? | [Baseline calculations](baseline.js) |
-| What changes when sharing stops? | [Sharing state and controls](sharing.js) · [Browser regression tests](tests/test_sharing.py) |
+| Distinguish clients who share a first name | [Use a unique ID for each person](care-data.js) |
+| Compare readings with each person’s usual range | [Calculate individual baselines](baseline.js) |
+| Apply one sharing decision across all views | [Manage sharing state](sharing.js) and [test role changes in Chromium](tests/test_sharing.py) |
+
+[Design notes and usability exercise](docs/ENGINEERING_DECISIONS.md)
 
 ## Run locally
 
-Serve this directory with `python -m http.server 3000 --bind 127.0.0.1` and open [app.html](http://127.0.0.1:3000/app.html). The visual demo loads Tailwind and fonts from external hosts. To run the interaction tests offline after installation, use a Python virtual environment.
+Serve this directory with `python -m http.server 3000 --bind 127.0.0.1` and open [app.html](http://127.0.0.1:3000/app.html). The page loads Tailwind and fonts from external hosts. Run the browser tests in a Python virtual environment.
 
 ```sh
 python -m pip install pytest playwright
@@ -37,4 +39,4 @@ python -m playwright install chromium
 python -m pytest -q tests/test_sharing.py
 ```
 
-All sample data ships to the browser. These controls demonstrate how views should respond to consent changes. Real access control, authentication, deletion, consent records and clinical validation would require separate work. Do not enter real health information.
+*This coursework prototype simulates consent with fictional records stored in the browser. Use only the sample data. The demo provides no medical advice.*
