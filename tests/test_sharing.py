@@ -105,3 +105,32 @@ def test_pause_filters_only_the_selected_senior_and_stale_workflows(page):
     assert "Giuseppe Rossi" in page.inner_text("#docReferralsList")
     click(page, "btnP_coordinator")
     assert page.evaluate("visibleRoster().length") == 13
+
+
+def test_paused_record_stays_out_of_print_and_translated_views(page):
+    click(page, "btnP_coordinator")
+    page.evaluate("openCoordinatorDetail('grossi'); sendReferral('grossi')")
+    toggle(page)
+    # Check the rendered text. The simulated source records still live in memory.
+    for language in ("en", "zh", "it"):
+        page.evaluate("language => switchLanguage(language)", language)
+        for role, switch, views in (
+            ("caregiver", "switchTab", ("today", "trends", "circle")),
+            ("doctor", "switchDocSubTab", ("patients", "referrals", "summary", "fhir", "record")),
+            ("coordinator", "switchCoordSubTab", ("priorities", "detail", "how")),
+        ):
+            click(page, "btnP_" + role)
+            for view in views:
+                page.evaluate(f"view => {switch}(view)", view)
+                for medium in ("screen", "print"):
+                    page.emulate_media(media=medium)
+                    rendered = page.inner_text("body")
+                    assert "Giuseppe Rossi" not in rendered, (language, role, view, medium)
+                    assert "CGM 112" not in rendered
+                    assert not page.is_visible("#docSummaryView")
+                    assert not page.is_visible("#docFhirView")
+                page.emulate_media(media="screen")
+    page.reload()
+    click(page, "btnP_caregiver")
+    assert page.is_visible("#viewCaregiver")
+    assert page.evaluate("visibleRoster().length") == 13
