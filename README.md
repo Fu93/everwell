@@ -1,26 +1,36 @@
-# Everwell: Proactive Elderly Wellbeing & Care Coordination Prototype
+# Everwell | Who can see a wellbeing update?
 
-> Student digital health & service innovation prototype (**MGT4114 Group 3** — care venture plan developed into interactive web prototypes by Hao En Fu). Uses **simulated data only**, and is not a diagnostic or medical device.
+A four-role prototype for exploring how an older adult can share wearable trends with a family member, a clinician and a care coordinator. **All people, readings and referrals are simulated. This prototype cannot diagnose a condition or deliver care.**
 
-Everwell explores how existing consumer wearables and continuous glucose monitors (CGMs) can support proactive home care for adults aged 55+, shifting attention from isolated readings toward longitudinal personal baselines and coordinated care circles.
+[Open the interactive prototype](https://fu93.github.io/everwell/app.html) · [Concept site and video](https://fu93.github.io/everwell/) · [Coordinator dashboard](https://fu93.github.io/everwell-dashboard/)
 
-## Live Prototypes
+## Try a consent decision
 
-- **Product Overview & Concept Site:** https://fu93.github.io/everwell/
-- **Multi-Role Interactive App (`app.html`):** https://fu93.github.io/everwell/app.html
-- **Companion B2B Coordinator Triage Dashboard:** [everwell-dashboard](https://github.com/Fu93/everwell-dashboard) ([Live Demo](https://fu93.github.io/everwell-dashboard/))
+1. As **Senior**, open **Sharing → Manage → Pause all sharing**.
+2. Switch to **Caregiver**. The summary, trends, contacts and glucose indicator are unavailable.
+3. In **Clinician**, try the consultation, FHIR export and patient list. In **Coordinator**, search for Giuseppe Rossi. His case is absent, while the other 12 clients remain available.
+4. Return to **Senior → Sharing → Manage** and resume sharing. The other roles can see his case again.
 
-## What the Interactive Prototype Covers
+The setting lasts for this page session. A refresh resets the demonstration. The [separate triage dashboard](https://github.com/Fu93/everwell-dashboard) explores visit scheduling with its own fictional roster. The two pages do not exchange records.
 
-Inside [`app.html`](app.html), the prototype models four interconnected stakeholder perspectives around a shared, simulated care scenario (Milano):
+## Contribution and evidence
 
-1. **Older Adult View:** Daily circadian metrics against a 4-week personal baseline and explicit **Care Circle & Consents** controls.
-2. **Family / Caregiver View:** Reassurance summary, longitudinal trend visibility subject to consent, and direct communication triggers.
-3. **Clinician Workstation:** Longitudinal 30-day circadian envelope trajectory and referral inbox designed to support clearer clinical conversations without overwhelming raw telemetry.
-4. **Care Coordinator View:** Operational visibility across monitored seniors, linking conceptually to the B2B visit-prioritisation workflow in [`everwell-dashboard`](https://github.com/Fu93/everwell-dashboard).
+The University of Glasgow **MGT4114 Group 3** developed the care venture concept. Hao En Fu built the interactive prototypes and triage interface with AI coding assistance. The [design notes](docs/ENGINEERING_DECISIONS.md) explain how the group concept translates into testable interactions and include a usability exercise.
 
-## Privacy, Consent & Current Limits
+| Question | Implementation |
+|---|---|
+| Which data belongs to which client? | [Fictional roster and scenarios](care-data.js) |
+| How does the prototype calculate a personal range? | [Baseline calculations](baseline.js) |
+| What changes when sharing stops? | [Sharing state and controls](sharing.js) · [Browser regression tests](tests/test_sharing.py) |
 
-- **Consent first:** Sharing wearable health data between older adults, family members, and clinicians is sensitive, so granular sharing toggles (`My Care Circle & Consents`) are built directly into the main flow.
-- **Not a medical device:** Framed purely as a wellbeing trend and care coordination tool (aligned with **UN SDG 3**), without making diagnostic claims.
-- **Current limits:** All trends and referrals in the prototype use simulated browser-based data. Any real deployment would need GDPR health-data compliance, real wearable API validation, and careful tuning so clinicians aren't overwhelmed by alerts.
+## Run locally
+
+Serve this directory with `python -m http.server 3000 --bind 127.0.0.1` and open [app.html](http://127.0.0.1:3000/app.html). The visual demo loads Tailwind and fonts from external hosts. To run the interaction tests offline after installation, use a Python virtual environment.
+
+```sh
+python -m pip install pytest playwright
+python -m playwright install chromium
+python -m pytest -q tests/test_sharing.py
+```
+
+All sample data ships to the browser. These controls demonstrate how views should respond to consent changes. Real access control, authentication, deletion, consent records and clinical validation would require separate work. Do not enter real health information.
