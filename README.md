@@ -1,8 +1,8 @@
-# Everwell | Wearables in home care
+# Everwell | Tracking health between doctor visits
 
-Everwell is a **University of Glasgow** group project (MGT4114, Group 3). We explored the feasibility of a home care service that uses the wearables older adults already own.
+Our **University of Glasgow** team (MGT4114, Group 3) explored the [commercial feasibility](https://fu93.github.io/everwell/#business-model) of a wearable health service for older adults in Italy. The idea was to help people spot changes in their usual readings between doctor visits and choose what to share with family or their doctor.
 
-Our team developed the service concept and [proposed business model](https://fu93.github.io/everwell/#business-model). I built two interactive prototypes with AI coding tools to illustrate how consent and visit planning could work with simulated data.
+I used AI coding tools to build two interactive prototypes with simulated data.
 
 [Try the care app](https://fu93.github.io/everwell/app.html) · [Watch the 28-second film](assets/Everwell-ad-28s.mp4) · [Project site](https://fu93.github.io/everwell/) · [Explore the coordinator dashboard](https://fu93.github.io/everwell-dashboard/)
 
