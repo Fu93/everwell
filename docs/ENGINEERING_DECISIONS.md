@@ -6,6 +6,15 @@ A demo can show a green confirmation while leaving every screen readable. The ea
 
 Two people in the roster share a first name. The older adult in the phone simulation has ID `grossi`. Filtering on the name Giuseppe would hide the wrong client too. The [shared state](../sharing.js) filters the roster and events by ID. A pause changes visibility without deleting the original referral, so a resume can restore it.
 
+```mermaid
+flowchart TD
+    A[Senior changes sharing] --> B[Session setting]
+    B --> C[Update family screen]
+    B --> D[Filter clients and referrals by ID]
+    D --> E[Rebuild clinician and coordinator views]
+    B --> F[Clear stale details and unsaved notes on pause]
+```
+
 | Surface | Expected during a pause |
 |---|---|
 | Senior | Personal readings and the resume control remain available. |

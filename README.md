@@ -4,6 +4,10 @@ A four-role prototype for exploring how an older adult can share wearable trends
 
 [Open the interactive prototype](https://fu93.github.io/everwell/app.html) · [Concept site and video](https://fu93.github.io/everwell/) · [Coordinator dashboard](https://fu93.github.io/everwell-dashboard/)
 
+![Giuseppe pauses sharing for all contacts. Elena’s summary disappears and returns when he resumes sharing.](docs/sharing.gif)
+
+*The two views were captured in sequence in one browser session. The walkthrough below covers the clinician and coordinator too.*
+
 ## Try a consent decision
 
 1. As **Senior**, open **Sharing → Manage → Pause all sharing**.
